@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Report — Holiday Feb 16 (by Building)</title>
+  <link rel="stylesheet" href="styles-light.css">
+</head>
+<body>
+  <header class="site-header report-header">
+    <a href="index.html" class="back-link">← Back</a>
+    <h1>📋 Report — Holiday Feb 16 (by Building)</h1>
+  </header>
+
+  <main class="report-main" style="max-width: 1200px; margin: 0 auto;">
+    <section class="legenda-section">
+      <h2>🟢 Legend</h2>
+      <ul class="legenda">
+        <li><strong class="ok">✅ OK</strong> = Full staffing</li>
+        <li><strong class="falta">⚠️ Shortage</strong> = Deficit</li>
+        <li><strong class="sobra">📈 Surplus</strong> = Excess</li>
+      </ul>
+    </section>
+
+    <section class="table-wrap">
+      <h2>📊 Consolidated Schedule</h2>
+      <table class="report-table">
+        <thead>
+          <tr>
+            <th>Building</th>
+            <th>Slots</th>
+            <th>Shift</th>
+            <th>Normal Schedule</th>
+            <th>Holiday Schedule</th>
+            <th>Off</th>
+            <th>Coverage</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="report-body">
+          <!-- Rows injected by script from data -->
+        </tbody>
+      </table>
+    </section>
+
+    <section class="resumo">
+      <h2>📌 Executive Summary</h2>
+      <table>
+        <thead>
+          <tr><th>Status</th><th>Count</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="status-ok">✅ OK</td><td>0</td></tr>
+          <tr><td class="status-falta">⚠️ Shortage</td><td>0</td></tr>
+          <tr><td class="status-sobra">📈 Surplus</td><td>0</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+   
+  </main>
+
+  <footer class="site-footer">
+    <p>Data from <code>config_feriados.csv</code>, <code>dayff_request.csv</code>, <code>escala.csv</code></p>
+  </footer>
+
+  <script>
+    // UPDATED ROWS (based on the NEW report)
+    const rows = [
+      ["1 Forest Hill","1","8–2",
+        "• Jairo Orozco (Super)<br>• Esther Tejero<br>• Jaqueline Cotroso<br>• Stephania Lagunes",
+        "• Jaqueline Cotroso",
+        "• Stephania Lagunes",
+        "Stephania Lagunes → Cotroso"
+      ],
+
+      ["101 St. Clair","2","8–4",
+        "• McRey Briones<br>• Elizangela Lima<br>• Talita Rodrigues",
+        "• McRey Briones<br>• Elizangela Lima",
+        "• Talita Rodrigues",
+        "—"
+      ],
+
+      ["128 Hazelton","1","8–12",
+        "• Edysson Narvaez (Super)",
+        "• Edysson Narvaez (Super)",
+        "—",
+        "—"
+      ],
+
+      ["133 Hazelton Residences","1","8–2",
+        "• Novlet Walker Wray",
+        "• Novlet Walker Wray",
+        "—",
+        "—"
+      ],
+
+      ["1717 Avenue Rd.","1","8–12",
+        "• Juan Cordoba (Super)<br>• Elena Sevilha",
+        "• Elena Sevilha",
+        "—",
+        "—"
+      ],
+
+      ["2 Forest Hill","1","8–2",
+        "• Robert Falby (Super)<br>• Augusto De Oliveira<br>• Gyovanna Ferreira",
+        "• Augusto De Oliveira",
+        "—",
+        "—"
+      ],
+
+      ["36 Birch","1","8–12",
+        "• Gabriel Millan (Super)",
+        "• Gabriel Millan (Super)",
+        "—",
+        "—"
+      ],
+
+      ["60 Colborne","2","8–4",
+        "• Luis Flores (Super)<br>• Bryan Ramirez<br>• Yesenia Ramirez",
+        "• Bryan Ramirez<br>• Yesenia Ramirez",
+        "—",
+        "—"
+      ],
+
+      ["8 Cumberland","1","12–8",
+        "• Azucena Dominguez",
+        "• Azucena Dominguez",
+        "—",
+        "—"
+      ],
+
+      ["8 Cumberland","2","8–4",
+        "• Mario Serrano (Super)<br>• Betzabel Bernal<br>• Marco Garcia<br>• Danisbel Lopez",
+        "• Betzabel Bernal<br>• Marco Garcia",
+        "—",
+        "—"
+      ],
+
+      ["AquaVista","3","8–4",
+        "• Favio Tacan<br>• Rosimery Machado<br>• Sandra Garcia",
+        "• Favio Tacan<br>• Rosimery Machado<br>• Sandra Garcia",
+        "—",
+        "—"
+      ],
+
+      ["Brentcliffe","2","8–4",
+        "• Cicero Silva<br>• Lilia Contreras<br>• Rita Gunza",
+        "• Cicero Silva<br>• Lilia Contreras",
+        "—",
+        "—"
+      ],
+
+      ["Canary Condos","2","8–4",
+        "• Paulo Sousa (Super)<br>• Fernando Charris<br>• Maria Pozo",
+        "• Fernando Charris<br>• Gyovanna Ferreira",
+        "• Maria Pozo",
+        "—"
+      ],
+
+      ["Church&Charles","2","8–4",
+        "• Alfredo Vernis (Super)<br>• David Sosa<br>• Fernanda Rosales<br>• Jovita Arenas",
+        "• David Sosa<br>• Jovita Arenas",
+        "—",
+        "—"
+      ],
+
+      ["Churchill Park","1","8–12",
+        "• Vinicius Elias (Super)<br>• Valdirene Alves",
+        "• Valdirene Alves",
+        "—",
+        "—"
+      ],
+
+      ["CREST I & II","2","8–4",
+        "• Jorge Herrera (Super)<br>• Marlon Oliveira (Super)<br>• Ronildo Freitas (Super)<br>• Ruben Sedeno (Super)<br>• Alexander Franco<br>• Diana Beltran<br>• Karla Cabrera<br>• Alexandra Ordonez<br>• Edisson Piza<br>• Lucas Garcia",
+        "• Alexander Franco<br>• Karla Cabrera",
+        "• Edisson Piza",
+        "—"
+      ],
+
+      ["CREST","1","8–4",
+        "• Diana Beltran",
+        "• Diana Beltran",
+        "—",
+        "—"
+      ],
+
+      ["EXS","1","8–4",
+        "• Isabela Toledo<br>• Elliott Mastin",
+        "• Isabela Toledo",
+        "—",
+        "—"
+      ],
+
+      ["EXS TOWER 2","2","8–4",
+        "• Israel Cabrera (Super)<br>• Tugay Karakoyun (Super)<br>• Ivan Pantoja<br>• Nayeli Luna",
+        "• Ivan Pantoja<br>• Nayeli Luna",
+        "—",
+        "—"
+      ],
+
+      ["EXS TOWER 1","2","8–4",
+        "• Mohammad Elham (Super)<br>• Andre Vieira<br>• Diana Vallejo",
+        "• Andre Vieira<br>• Diana Vallejo",
+        "—",
+        "—"
+      ],
+
+      ["GLENHILL","3","8–4",
+        "• Sammy Ahmadipour (Super)<br>• Jaqueline Pacheco<br>• Luis Trauwiz<br>• Jerry Doczi",
+        "• Jaqueline Pacheco<br>• Luis Trauwiz<br>• Jerry Doczi",
+        "—",
+        "—"
+      ],
+
+      ["Hill&Dale","1","8–12",
+        "• Moyses Rodrigues (Super)",
+        "• Moyses Rodrigues (Super)",
+        "—",
+        "—"
+      ],
+
+      ["Imperial Plaza","6","8–4",
+        "• Belyakov Vadim (Super)<br>• Antonio Guardian<br>• Christopher Serne<br>• Rebeca De Souza<br>• Vitoria Lopes<br>• Ella Enova Oli<br>• Frederick Gallarmin",
+        "• Antonio Guardian<br>• Christopher Serne<br>• Rebeca De Souza<br>• Vitoria Lopes<br>• Ella Enova Oli<br>• Marlon Oliveira",
+        "• Frederick Gallarmin",
+        "—"
+      ],
+
+      ["Minto Yorkville Park","2","8–4",
+        "• Gustavo De Barros (Super)<br>• Aline Berti<br>• Lidia De Luca",
+        "• Gustavo De Barros (Super)<br>• Lidia De Luca",
+        "• Aline Berti",
+        "Aline Berti → Gustavo"
+      ],
+
+      ["Nobu Residences","3","8–4",
+        "• Luis Goncalves (Assist Super)<br>• Adam Formosa (Super)<br>• Daniel Vizuete (Super)<br>• Adriana Agudelo<br>• Cristiana Figueiredo (Amenities)<br>• Erlislane Lopes<br>• Marco Morosini<br>• Maria Fernanda",
+        "• Adriana Agudelo<br>• Erlislane Lopes<br>• Marco Morosini",
+        "• Luis Goncalves",
+        "—"
+      ],
+
+      ["One St Thomas Residence","2","8–4",
+        "• Marco Tacha (Super)<br>• Tales Augusto<br>• Maria Manuela Dos Santos",
+        "• Tales Augusto<br>• Maria Manuela Dos Santos",
+        "—",
+        "—"
+      ],
+
+      ["Prince Arthur","1","8–12",
+        "• Jeisson Prada (Super)<br>• Yesenia Ramirez",
+        "• Yesenia Ramirez",
+        "—",
+        "—"
+      ],
+
+      ["Randall","1","8–4",
+        "• Rodrigo Correa",
+        "• Rodrigo Correa",
+        "—",
+        "—"
+      ],
+
+      ["Regency","1","8–12",
+        "• Heber Gomes (Super)<br>• Karolinne Silva<br>• Christian Gallarmin",
+        "• Karolinne Silva",
+        "—",
+        "—"
+      ],
+
+      ["Ridgewood 2","1","8–4",
+        "• Amayrani Oxte<br>• Eric Castillo",
+        "• Eric Castillo",
+        "—",
+        "—"
+      ],
+
+      ["Russel Hill","1","8–1",
+        "• Trent Murphy-McGibbon (Super)<br>• Yanet Sevilla",
+        "• Yanet Sevilla",
+        "—",
+        "—"
+      ],
+
+      ["St Gabriel Village","5","8–4",
+        "• Mark Wareham (Super)<br>• Dary Castaneda<br>• Elizabeth Maza<br>• Jennifer Alejandra<br>• Henry Lopez<br>• Hugo Giovanni Morales",
+        "• Dary Castaneda<br>• Elizabeth Maza<br>• Jennifer Alejandra<br>• Henry Lopez<br>• Hugo Giovanni Morales",
+        "—",
+        "—"
+      ],
+
+      ["The Davisville","1","8–12",
+        "• Gaspar Patlan (Hybrid)",
+        "• Gaspar Patlan (Hybrid)",
+        "—",
+        "—"
+      ],
+
+      ["The Jack","2","8–4",
+        "• Brad O Donnell (Super)<br>• Almir Santos<br>• Nilda Benitez",
+        "• Almir Santos<br>• Larissa",
+        "• Nilda Benitez",
+        "—"
+      ],
+
+      ["The Kingsway","1","8–12",
+        "• Ernan Payos (Super)<br>• Pilar Cetina",
+        "• Pilar Cetina",
+        "—",
+        "—"
+      ],
+
+      ["The Saint","2","8–4",
+        "• Remon Mansor (Super)<br>• Liliana Villano<br>• Marcos Venzel (Hybrid)<br>• Monserrat Lopez",
+        "• Pedro Castillejo<br>• Monserrat Lopez",
+        "• Liliana Villano<br>• Marcos Venzel",
+        "—"
+      ],
+
+      ["Upper East","3","8–4",
+        "• George Henrique (Super)<br>• Paulina Vasquez<br>• Jonathan Obando<br>• Sandra Perez",
+        "• George Henrique (Super)<br>• Paulina Vasquez<br>• Frazao (cover)",
+        "• Sandra Perez",
+        "Sandra Perez → Frazao"
+      ],
+
+      ["Viva Condos","1","8–4",
+        "• Jorge Hernandez (Super)<br>• Liliana Benitez Vera",
+        "• Gabriela Alvarez",
+        "• Liliana Benitez Vera",
+        "—"
+      ],
+
+      ["West","2","8–4",
+        "• Joao Nascimento (Super)<br>• Adriano Souza<br>• Sarita Garcia",
+        "• Adriano Souza<br>• Sarita Garcia",
+        "—",
+        "—"
+      ],
+
+      ["West Port","2","8–4",
+        "• Andres Raul Rodriguez (Super)<br>• Layla Cintra<br>• Manuel Jimenez<br>• Tamana Aziz (Hybrid)",
+        "• Sandra Cruz<br>• Manuel Jimenez",
+        "• Layla Cintra",
+        "Layla Cintra → Sandra Cruz"
+      ],
+
+      ["X2","1","11--7",
+        "• Marco Almeida",
+        "• Marco Almeida",
+        "—",
+        "—"
+      ],
+
+      ["X2","2","8–4",
+        "• David Silva (Super)<br>• Thalia Patlan<br>• Chase Bulbrook",
+        "• Thalia Patlan<br>• Chase Bulbrook",
+        "—",
+        "—"
+      ],
+
+      ["Yonge + Rich","3","8–4",
+        "• Fanor Benavides (Super)<br>• Daniela Echeverria<br>• Gabriela Alvarez<br>• Ingrid Ponce<br>• Javier Reyes",
+        "• Daniela Echeverria<br>• Ingrid Ponce<br>• Javier Reyes",
+        "—",
+        "—"
+      ],
+
+      ["Yorkville Private Estates","3","8–4",
+        "• Rodrigo Oliveira Barros (Super)<br>• Clauderlane Silva<br>• Janet Hernandez<br>• Juliana Chui<br>• Flavia Lima",
+        "• Janet Hernandez<br>• Juliana Chui<br>• Jose Rosas",
+        "• Clauderlane Silva<br>• Flavia Lima",
+        "—"
+      ],
+
+      ["Yorkville Private Estates","2","4–11",
+        "• Luis Flores<br>",
+        "• Luis Flores<br>• Jose Rosas",
+        "—",
+        "—"
+      ]
+    ];
+
+    function dedupeCell(cell) {
+      if (!cell || cell.trim() === '—' || cell.trim() === '') return cell || '—';
+      var parts = cell.split(/<br\s*\/?>/i).map(function(s) { return s.trim(); }).filter(Boolean);
+      var seen = {};
+      var out = [];
+      for (var i = 0; i < parts.length; i++) {
+        var key = parts[i].replace(/\s+/g, ' ').toLowerCase();
+        if (!seen[key]) { seen[key] = true; out.push(parts[i]); }
+      }
+      return out.length ? out.join(' <br>') : '—';
+    }
+
+    function formatSuperFirst(cell) {
+      if (!cell || cell.trim() === '—' || cell.trim() === '') return cell || '—';
+      var parts = cell.split(/<br\s*\/?>/i).map(function(s) { return s.trim(); }).filter(Boolean);
+      var superParts = [], otherParts = [];
+      for (var i = 0; i < parts.length; i++) {
+        if (/\((Super|Asst Super|Assist Super)\)/i.test(parts[i])) {
+          superParts.push('<span class="super-name">' + parts[i] + '</span>');
+        } else {
+          otherParts.push(parts[i]);
+        }
+      }
+      var out = superParts.concat(otherParts);
+      return out.length ? out.join(' <br>') : '—';
+    }
+
+    function countBullets(cell) {
+      if (!cell || cell.trim() === '—' || cell.trim() === '') return 0;
+      var m = cell.match(/•/g);
+      return m ? m.length : 0;
+    }
+
+    function countFeriado(escalaFeriado) {
+      return countBullets(escalaFeriado);
+    }
+
+    function calcStatus(vagas, escalaFeriado) {
+      var count = countFeriado(escalaFeriado);
+      var v = parseInt(vagas, 10);
+      if (isNaN(v)) return '✅ OK';
+      if (count === v) return '✅ OK';
+      if (count < v) return '⚠️ Shortage (' + (v - count) + ')';
+      return '📈 Surplus (' + (count - v) + ')';
+    }
+
+    rows.sort(function(a, b) {
+      return (a[0] || '').localeCompare(b[0] || '', undefined, { sensitivity: 'base' });
+    });
+
+    var counts = { ok: 0, falta: 0, sobra: 0 };
+    const tbody = document.getElementById('report-body');
+
+    rows.forEach(function(r) {
+      var escalaNorm = formatSuperFirst(dedupeCell(r[3]));
+      var escalaFer  = formatSuperFirst(dedupeCell(r[4]));
+      var offCell    = dedupeCell(r[5]);
+
+      var status = calcStatus(r[1], dedupeCell(r[4]));
+      if (status.indexOf('OK') >= 0) counts.ok++;
+      else if (status.indexOf('Shortage') >= 0) counts.falta++;
+      else counts.sobra++;
+
+      const statusClass =
+        status.indexOf('OK') >= 0 ? 'status-ok' :
+        status.indexOf('Shortage') >= 0 ? 'status-falta' :
+        'status-sobra';
+
+      const tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td>' + r[0] + '</td>' +
+        '<td>' + r[1] + '</td>' +
+        '<td>' + r[2] + '</td>' +
+        '<td>' + escalaNorm + '</td>' +
+        '<td>' + escalaFer + '</td>' +
+        '<td>' + offCell + '</td>' +
+        '<td>' + (r[6] || '—') + '</td>' +
+        '<td class="' + statusClass + '">' + status + '</td>';
+
+      tbody.appendChild(tr);
+    });
+
+    document.querySelector('.resumo tbody tr:nth-child(1) td:last-child').textContent = counts.ok;
+    document.querySelector('.resumo tbody tr:nth-child(2) td:last-child').textContent = counts.falta;
+    document.querySelector('.resumo tbody tr:nth-child(3) td:last-child').textContent = counts.sobra;
+  </script>
+</body>
+</html>
